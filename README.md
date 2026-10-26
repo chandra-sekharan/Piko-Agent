@@ -57,4 +57,4 @@ Electron, React, TypeScript, Vite, LangChain / LangGraph, Playwright and sherpa-
 
 ## License
 
-MIT
+[MIT](LICENSE)
