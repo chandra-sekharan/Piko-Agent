@@ -1,0 +1,178 @@
+@import "tailwindcss";
+
+:root {
+  color: #16181d;
+  background: #f7f8fa;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+
+.app-shell {
+  display: grid;
+  min-height: 100vh;
+  place-items: center;
+  padding: 32px;
+}
+
+.app-shell h1 {
+  margin: 0;
+  color: #111318;
+  font-size: 32px;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+
+.piko-background {
+  position: relative;
+  min-height: 100vh;
+  overflow: hidden;
+  background: linear-gradient(180deg, #fcfbff 0%, #f3f0ff 100%);
+  isolation: isolate;
+}
+
+/* Soft blurred color blobs (mesh-gradient glow) */
+.piko-background::before {
+  content: "";
+  position: absolute;
+  inset: -15%;
+
+  background:
+    radial-gradient(
+      36% 40% at 12% 8%,
+      rgba(99, 66, 237, 0.22),
+      transparent 70%
+    ),
+    radial-gradient(
+      40% 44% at 90% 12%,
+      rgba(255, 154, 196, 0.18),
+      transparent 70%
+    ),
+    radial-gradient(
+      50% 46% at 50% 105%,
+      rgba(99, 66, 237, 0.14),
+      transparent 70%
+    );
+
+  filter: blur(60px);
+  z-index: -2;
+  pointer-events: none;
+}
+
+/* Fine dotted grain, focused around the content */
+.piko-background::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+
+  background-image:
+    radial-gradient(
+      circle,
+      rgba(108, 76, 224, 0.22) 1.4px,
+      transparent 1.8px
+    );
+
+  background-size: 26px 26px;
+
+  mask-image: radial-gradient(
+    ellipse 70% 65% at 50% 38%,
+    black 0%,
+    rgba(0, 0, 0, 0.55) 45%,
+    transparent 80%
+  );
+
+  -webkit-mask-image: radial-gradient(
+    ellipse 70% 65% at 50% 38%,
+    black 0%,
+    rgba(0, 0, 0, 0.55) 45%,
+    transparent 80%
+  );
+
+  z-index: -1;
+  pointer-events: none;
+}
+
+/* Piko's speech bubble popping in above him */
+@keyframes piko-bubble-pop {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.piko-bubble-pop {
+  animation: piko-bubble-pop 180ms ease-out;
+  transform-origin: bottom right;
+}
+
+/* Sticky paper notes: ruled lines below a row of punched holes */
+.sticky-note {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 21px,
+    rgba(60, 50, 90, 0.08) 21px,
+    rgba(60, 50, 90, 0.08) 22px
+  );
+  background-position: 0 38px;
+  transform: rotate(var(--note-tilt, 0deg));
+  transition:
+    transform 180ms ease-out,
+    box-shadow 180ms ease-out;
+}
+
+.sticky-note:hover,
+.sticky-note:focus-within {
+  transform: rotate(0deg) translateY(-2px);
+}
+
+.sticky-note-punches {
+  height: 10px;
+  background-image: radial-gradient(
+    circle,
+    #fafafc 3.2px,
+    rgba(45, 38, 70, 0.18) 3.8px,
+    transparent 4.4px
+  );
+  background-size: 22px 10px;
+  background-repeat: repeat-x;
+  background-position: center;
+}
+
+/* Piko's animations crossfade instead of cutting */
+@keyframes piko-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.piko-fade-in {
+  animation: piko-fade-in 220ms ease-out;
+}
+
+.piko-fade-out {
+  animation: piko-fade-in 220ms ease-in reverse forwards;
+}
