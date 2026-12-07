@@ -14,7 +14,13 @@ He runs on a **local model with Ollama** (private, no internet needed) or on a *
 
 ## Demo
 
-_Demo video coming soon._
+<p align="center">
+  <a href="https://youtu.be/-ovi9TtLtUU">
+    <img src="https://img.youtube.com/vi/-ovi9TtLtUU/maxresdefault.jpg" alt="Watch the Piko demo" width="720" />
+  </a>
+</p>
+
+<p align="center"><a href="https://youtu.be/-ovi9TtLtUU">▶ Watch the demo on YouTube</a></p>
 
 ## What Piko can do
 
